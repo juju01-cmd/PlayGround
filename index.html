@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Shadow Duels</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <button id="menu" class="icon-btn" aria-label="Menu">☰</button>
+    <div class="brand"><span class="brand-mark">◈</span><div><strong>SHADOW</strong><small>DUELS</small></div></div>
+    <button id="sound" class="icon-btn" aria-label="Sound">♪</button>
+  </header>
+
+  <main>
+    <aside class="side left-side">
+      <div class="player enemy"><div class="avatar"><span>♛</span></div><div><small>ENEMY DUELIST</small><strong>Seto Kaiba</strong><div class="lp"><i></i><b>8000</b></div></div></div>
+      <div class="hand enemy-hand" id="enemyHand"></div>
+    </aside>
+
+    <section class="duel-stage">
+      <div class="field">
+        <div class="enemy-row monster-row" id="enemyMonsters"></div>
+        <div class="zone-divider"><span>VS</span></div>
+        <div class="player-row monster-row" id="playerMonsters"></div>
+      </div>
+      <div class="action-strip">
+        <button id="deckBtn" class="pill"><span>DRAW</span><b id="deckCount">20</b></button>
+        <button id="phaseBtn" class="phase"><small id="phaseLabel">MAIN PHASE</small><strong id="turnLabel">YOUR TURN</strong></button>
+        <button id="battleBtn" class="pill battle" disabled><span>ATTACK</span><b>⚔</b></button>
+      </div>
+    </section>
+
+    <aside class="side right-side">
+      <div class="log" id="log"><span class="pulse"></span><p>Awaiting your move...</p></div>
+      <div class="graveyard"><small>GRAVEYARD</small><b id="graveCount">0</b></div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="player you"><div class="avatar"><span>♚</span></div><div><small>YOU</small><strong>Yami Yugi</strong><div class="lp"><i></i><b id="playerLP">8000</b></div></div></div>
+    <div class="hand player-hand" id="playerHand"></div>
+  </footer>
+</div>
+
+<div id="deckModal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><h2>BUILD YOUR DECK</h2><div class="deck-info"><span><b id="deckSize">5</b> / 20 cards</span><span id="deckStatus">Ready</span></div><div id="deckGrid" class="deck-grid"></div><button id="startBtn" class="start-btn">ENTER DUEL</button></div></div>
+<div id="toast" class="toast"></div>
+<script src="game.js"></script>
+</body>
+</html>
